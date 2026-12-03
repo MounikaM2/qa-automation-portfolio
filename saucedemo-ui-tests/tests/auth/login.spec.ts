@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { STANDARD_USER } from '../../test-data/users';
 import { INVALID_CASES } from '../../test-data/login-cases';
+import { LoginPage } from '../../pages/LoginPage';
 
 test.describe('Login', () => {
     test.beforeEach(async ({ page }) => {
@@ -8,22 +9,18 @@ test.describe('Login', () => {
     });
 
     test('Login with valid credentials', async ({ page }) => {
-        await page.getByTestId('username').fill(STANDARD_USER.username);
-        await page.getByTestId('password').fill(STANDARD_USER.password);
-        await page.getByTestId('login-button').click();
+        const loginPage = new LoginPage(page);
+        await loginPage.login(STANDARD_USER.username, STANDARD_USER.password);
         await expect(page).toHaveURL('/inventory.html');
         await expect(page.getByTestId('title')).toHaveText('Products');
     });
-    
+
     for (const loginCase of INVALID_CASES) {
         test(`${loginCase.name} shows error`, async ({ page }) => {
-            await page.getByTestId('username').fill(loginCase.username);
-            await page.getByTestId('password').fill(loginCase.password);
-            await page.getByTestId('login-button').click();
-            await expect(page.getByTestId('error')).toContainText(loginCase.error);
+            const loginPage = new LoginPage(page);
+            await loginPage.login(loginCase.username, loginCase.password);
+            await expect(loginPage.errorMessage).toContainText(loginCase.error);
             await expect(page).toHaveURL('/');
-
         });
     }
-
 });
