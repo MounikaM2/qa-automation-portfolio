@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { STANDARD_USER } from '../../test-data/users';
 import { INVALID_CASES } from '../../test-data/login-cases';
 import { LoginPage } from '../../pages/LoginPage';
+import { InventoryPage } from '../../pages/InventoryPage';
 
 test.describe('Login', () => {
     test.beforeEach(async ({ page }) => {
@@ -12,7 +13,9 @@ test.describe('Login', () => {
         const loginPage = new LoginPage(page);
         await loginPage.login(STANDARD_USER.username, STANDARD_USER.password);
         await expect(page).toHaveURL('/inventory.html');
-        await expect(page.getByTestId('title')).toHaveText('Products');
+        const inventoryPage = new InventoryPage(page);
+        await expect(inventoryPage.title).toHaveText('Products');
+
     });
 
     for (const loginCase of INVALID_CASES) {
@@ -23,4 +26,6 @@ test.describe('Login', () => {
             await expect(page).toHaveURL('/');
         });
     }
+
+
 });
