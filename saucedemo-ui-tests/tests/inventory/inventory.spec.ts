@@ -20,4 +20,12 @@ test.describe('Inventory', () => {
         await inventoryPage.addToCart('sauce-labs-backpack');
         await expect(inventoryPage.cartBadge).toHaveText('1');
     });
-})
+
+    test('Remove from cart hides the badge', async ({ page }) => {
+        const inventoryPage = new InventoryPage(page);
+        await inventoryPage.addToCart('sauce-labs-backpack');
+        await expect(inventoryPage.cartBadge).toHaveText('1');
+        await inventoryPage.removeFromCart('sauce-labs-backpack');
+        await expect(inventoryPage.cartBadge).toBeHidden();
+    });
+});

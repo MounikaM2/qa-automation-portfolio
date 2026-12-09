@@ -16,5 +16,9 @@ export class InventoryPage {
     async addToCart(productName: string) {
         await this.page.getByTestId(`add-to-cart-${productName}`).click();
     }
+
+    async removeFromCart(productName: string) {
+        await this.page.getByTestId(`remove-${productName}`).click();
+    }
 }
 
