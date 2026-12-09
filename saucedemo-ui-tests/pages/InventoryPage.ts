@@ -5,12 +5,18 @@ export class InventoryPage {
     readonly title: Locator;
     readonly inventoryItems: Locator;
     readonly cartBadge: Locator;
+    readonly sortDropdown: Locator;
+    readonly itemNames: Locator;
+    readonly itemPrices: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.title = page.getByTestId('title');
         this.inventoryItems = page.getByTestId('inventory-item');
         this.cartBadge = page.getByTestId('shopping-cart-badge');
+        this.sortDropdown = page.getByTestId('product-sort-container');
+        this.itemNames = page.getByTestId('inventory-item-name');
+        this.itemPrices = page.getByTestId('inventory-item-price');
     }
 
     async addToCart(productName: string) {
@@ -19,6 +25,10 @@ export class InventoryPage {
 
     async removeFromCart(productName: string) {
         await this.page.getByTestId(`remove-${productName}`).click();
+    }
+
+    async sortBy(option: string) {
+        await this.sortDropdown.selectOption(option);
     }
 }
 
