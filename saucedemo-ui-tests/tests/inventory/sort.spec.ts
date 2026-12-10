@@ -18,13 +18,30 @@ test.describe('Sorting', () => {
         expect(names).toEqual(expected);
     });
 
-    test('Sort by names A to Z', async ({ page }) => {
+    test('Sort by name A to Z', async ({ page }) => {
         const inventoryPage = new InventoryPage(page);
         await inventoryPage.sortBy('za');
         await inventoryPage.sortBy('az');
         const names = await inventoryPage.itemNames.allTextContents();
         const expected = [...names].sort();
         expect(names).toEqual(expected);
+    });
 
+    test('Sort by price low to high', async ({ page }) => {
+        const inventoryPage = new InventoryPage(page);
+        await inventoryPage.sortBy('lohi');
+        const priceTexts = await inventoryPage.itemPrices.allTextContents();
+        const prices = priceTexts.map(p => parseFloat(p.replace('$', '')));
+        const expected = [...prices].sort((a, b) => a - b);
+        expect(prices).toEqual(expected);
+    });
+
+    test('Sort by price high to low', async ({ page }) => {
+        const inventoryPage = new InventoryPage(page);
+        await inventoryPage.sortBy('hilo');
+        const priceTexts = await inventoryPage.itemPrices.allTextContents();
+        const prices = priceTexts.map(p => parseFloat(p.replace('$', '')));
+        const expected = [...prices].sort((a, b) => b - a);
+        expect(prices).toEqual(expected);
     });
 });
