@@ -30,5 +30,9 @@ export class InventoryPage {
     async sortBy(option: string) {
         await this.sortDropdown.selectOption(option);
     }
+
+    async openProduct(name: string) {
+        await this.itemNames.filter({ hasText: name }).click();
+    }
 }
 
