@@ -8,6 +8,7 @@ export class InventoryPage {
     readonly sortDropdown: Locator;
     readonly itemNames: Locator;
     readonly itemPrices: Locator;
+    readonly cartLink: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -17,6 +18,7 @@ export class InventoryPage {
         this.sortDropdown = page.getByTestId('product-sort-container');
         this.itemNames = page.getByTestId('inventory-item-name');
         this.itemPrices = page.getByTestId('inventory-item-price');
+        this.cartLink = page.getByTestId('shopping-cart-link');
     }
 
     async addToCart(productName: string) {
@@ -34,5 +36,8 @@ export class InventoryPage {
     async openProduct(name: string) {
         await this.itemNames.filter({ hasText: name }).click();
     }
-}
 
+    async openCart() {
+        await this.cartLink.click();
+    }
+}
