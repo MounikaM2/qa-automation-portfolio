@@ -26,4 +26,8 @@ export class CartPage {
     async continueShopping() {
         await this.continueShoppingButton.click();
     }
+
+    async checkout() {
+        await this.checkoutButton.click();
+    }
 }
